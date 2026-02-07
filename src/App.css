@@ -1,0 +1,196 @@
+/* ۱. تنظیمات اولیه و ریست کردن مرورگر */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* حیاتی برای کنترل دقیق عرض‌ها */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  outline: none;
+}
+
+/* تعریف رنگ‌ها برای تغییر راحت‌تر */
+:root {
+  --primary-color: #ca53ca;       /* رنگ اصلی بنفش */
+  --primary-hover: #9ad5ec;       /* رنگ دکمه وقتی موس روش میره */
+  --input-bg: rgb(232, 240, 254); /* رنگ پس‌زمینه اینپوت‌ها */
+  --text-white: #ffffff;
+}
+
+body {
+  background-color: #f9f9f9; /* رنگ پس‌زمینه کل صفحه */
+}
+
+/* ۲. کانتینر اصلی: همه چیز را وسط‌چین می‌کند */
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* مرکز‌چین افقی */
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 50px; /* فاصله از بالای صفحه */
+}
+
+/* ۳. دکمه‌های بالای صفحه (منو) */
+.menu-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* در موبایل دکمه‌ها زیر هم بروند */
+  gap: 10px;      /* فاصله بین دکمه‌ها */
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  border: 2px solid var(--primary-color); /* بردر هم‌رنگ */
+  border-radius: 8px; /* گوشه‌های گرد */
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-2px); /* کمی بالا رفتن هنگام هاور */
+}
+
+/* ۴. خط جداکننده */
+hr {
+  width: 80%;
+  border: 0;
+  height: 1px;
+  background-color: #ddd;
+  margin: 20px 0;
+}
+/* این بخش باعث می‌شود اینپوت‌ها زیر هم و مرتب باشند */
+form {
+  display: flex;
+  flex-direction: column; /* چیدمان ستونی */
+  align-items: center;    /* وسط‌چین کردن اینپوت‌ها */
+  width: 100%;
+  max-width: 500px;       /* عرض فرم خیلی زیاد نشود */
+  padding: 20px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* سایه نرم دور فرم */
+}
+
+form h3 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ۶. استایل اینپوت‌ها */
+input {
+  display: block;
+  width: 100%;           
+  max-width: 350px;      
+  padding: 12px 15px;
+  margin-bottom: 12px;   
+  background-color: var(--input-bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  transition: 0.3s;
+}
+
+input:focus {
+  background-color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(202, 83, 202, 0.4);
+}
+
+/* دکمه مخصوص داخل فرم */
+form button {
+  width: 100%;
+  max-width: 350px; /* هم‌اندازه اینپوت‌ها */
+  margin-top: 10px;
+}
+.menu-buttons{
+    margin: 50px 0px;
+}
+form h3 {
+    text-align: center;       /* متن را داخل کادر خودش وسط‌چین می‌کند */
+    margin-bottom: 30px;      /* ایجاد فاصله ۳۰ پیکسلی از اینپوت‌ها */
+    width: 100%;              /* گرفتن کل عرض فرم */
+    text-transform: capitalize; /* حروف اول کلمات را بزرگ می‌کند (Add A New Product) */
+    font-size: 1.5rem;        /* سایز فونت را کمی بزرگتر می‌کند */
+    color: #444;              
+}
+/* فایل: Productcard.jsx */
+
+.ipContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 280px;
+    margin: 20px auto;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.category {
+    background-color: #e0f2f1;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+/* در فایل App.css */
+
+.products-grid {
+  display: grid; /*  تا جایی که جا باشد ستون اضافه می‌کند */
+  /* هر ستون حداقل ۲۵۰ پیکسل و حداکثر ۱ واحد فضای خالی است */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px; /* فاصله بین کارت‌ها */
+  padding: 20px;
+  width: 100%; /* حتماً ۱۰۰٪ باشد */
+  max-width: 1200px; /* برای اینکه در مانیتورهای خیلی بزرگ خیلی پخش نشود */
+  box-sizing: border-box;
+}
+/* --- بخش ریسپانسیو برای موبایل و تبلت --- */
+@media (max-width: 768px) {
+  
+  /* ۱. تنظیم فاصله کل صفحه در موبایل */
+  .mainContainer {
+    padding-top: 20px;
+  }
+
+  /* ۲. دکمه‌های منو در موبایل زیر هم چیده شوند */
+  .menu-buttons {
+    flex-direction: column; /* ستونی شدن */
+    width: 100%;
+    padding: 0 20px; /* کمی فاصله از بغل */
+  }
+
+  .menu-buttons button {
+    width: 100%; /* دکمه تمام عرض برای تاچ راحت‌تر */
+    margin: 5px 0; /* فاصله عمودی بین دکمه‌ها */
+  }
+
+  /* ۳. تنظیم گرید محصولات در موبایل */
+  .products-grid {
+    grid-template-columns: 1fr; /* در موبایل فقط ۱ ستون باشد */
+    padding: 15px; /* کاهش پدینگ */
+    gap: 15px;
+  }
+
+  /* ۴. فرم‌ها در موبایل */
+  form {
+    width: 90%; /* عرض فرم ۹۰ درصد صفحه باشد */
+    padding: 15px;
+  }
+}

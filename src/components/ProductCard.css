@@ -1,0 +1,121 @@
+/* کانتینر اصلی کارت */
+
+.card-container {
+  background-color: white;
+  
+  /* تغییر مهم: عرض را ۱۰۰٪ کن تا کل فضای ستون گرید را پر کند */
+  width: 100%; 
+  
+  /* تغییر مهم: مارجین را حذف کن (فاصله را گرید با gap انجام می‌دهد) */
+  margin: 0; 
+
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
+  
+  /* تنظیمات فلکس داخلی برای چیدمان عمودی خود کارت */
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  box-sizing: border-box; 
+}
+/* تیتر */
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #333;
+  margin: 0 0 5px 0;
+}
+.card-category h2 {
+    font-size: 0.9rem;
+}
+/* دسته‌بندی */
+.card-category {
+  font-size: 0.8rem;
+  color: #555;
+  background-color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+/* توضیحات */
+.card-description {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* --- بخش مهم: فوتر --- */
+.card-footer {
+  display: flex; 
+  justify-content: space-between; /* چپ و راست کردن آیتم‌ها */
+  align-items: center;
+  
+  /* این خط حیاتی است: عرض را ۱۰۰٪ می‌کند تا به لبه‌ها بچسبد */
+  width: 100%; 
+  
+  /* محاسبه دقیق عرض برای جلوگیری از بهم ریختگی */
+  box-sizing: border-box; 
+  
+  margin-top: auto; /* اگر کارت ارتفاع ثابت داشته باشد، این فوتر را به ته می‌چسباند */
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.card-price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-button {
+  background-color: #8c7ae6;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* این کد رو به ته فایل ProductCard.css اضافه کن */
+
+.card-img {
+  width: 100%;
+  height: 180px;      
+  object-fit: contain;   /* یعنی کل عکس توی قاب جا بشه */
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+/* این بخش جدید برای حالت هاور است */
+.card-img:hover {
+  transform: scale(1.05); /* عکس ۵ درصد بزرگتر میشه */
+}
+/* --- تنظیمات کارت در موبایل --- */
+@media (max-width: 480px) {
+  
+  /* کارت کل عرض را بگیرد ولی خیلی بزرگ نشود */
+  .card-container {
+    padding: 15px; 
+  }
+
+  /* عنوان محصول کمی کوچکتر شود */
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  /* ارتفاع عکس در موبایل کمی کمتر شود تا جا نگیرد */
+  .card-img {
+    height: 160px;
+  }
+
+  /* دکمه خرید */
+  .card-button {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+  }
+}

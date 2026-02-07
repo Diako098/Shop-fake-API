@@ -1,0 +1,46 @@
+/* مسیر: src/components/loading.css */
+
+/* کانتینر اصلی که همه چیز را وسط‌چین می‌کند */
+.loading-container {
+    display: flex;
+    flex-direction: column; /* آیتم‌ها زیر هم */
+    justify-content: center; /* وسط‌چین عمودی */
+    align-items: center;     /* وسط‌چین افقی */
+    min-height: 300px;       /* ارتفاع کافی می‌دهیم تا دیده شود */
+    width: 100%;
+    background-color: #fff;  /* پس‌زمینه سفید */
+    border-radius: 12px;     /* گوشه‌های گرد مثل کارت‌ها */
+}
+
+/* --- استایل دایره چرخان --- */
+.loader-circle {
+    width: 60px;  /* عرض دایره */
+    height: 60px; /* ارتفاع دایره */
+    
+    /* نکته مهم ۱: ساختن حلقه */
+    border: 6px solid #f3f3f3; /* رنگ کل حلقه (خاکستری خیلی روشن) */
+    border-top: 6px solid #8c7ae6; /* رنگ قسمت بالایی که می‌چرخد (بنفش پروژه) */
+    border-radius: 50%; /* تبدیل مربع به دایره کامل */
+    
+    /* نکته مهم ۲: اعمال انیمیشن */
+    /* نام انیمیشن | مدت زمان | نوع حرکت (خطی) | تکرار (بی‌نهایت) */
+    animation: spin-animation 1.2s linear infinite;
+}
+
+/* متن زیر لودینگ */
+.loading-text {
+    margin-top: 20px;
+    color: #666;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- تعریف انیمیشن چرخش --- */
+@keyframes spin-animation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
